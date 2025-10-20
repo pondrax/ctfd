@@ -4,6 +4,10 @@
   themes: light --default, dark --prefersdark, cupcake;
 }
 
+html,body{
+  @apply bg-base-200;
+
+}
 iconify-icon {
   display: inline-block;
   width: 1em;

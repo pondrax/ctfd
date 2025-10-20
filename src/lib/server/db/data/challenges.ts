@@ -1,4 +1,4 @@
-export const challenges = [
+export const events = [
   {
     id: 'trial',
     name: 'Trial',
@@ -8,14 +8,33 @@ export const challenges = [
   }
 ]
 
-export const challengesDetails = [
+export const challenges = [
   {
-    id: 'trial',
-    name: 'Trial',
-    description: 'A trial challenge to get you started.',
+    id: 'trial-1',
+    name: 'Trial 1',
+    category: 'Web',
+    description: '<p>A trial challenge to get you started.</p>',
+    challengeId: 'trial',
+    flag: 'CSIRT{trial-1-web}',
+    points: 100,
+    hint: 'Copy teks ini ke flag: CSIRT{trial}',
   }, {
-    id: 'cyber-drill-2025',
-    name: 'Cyber Drill 2025',
-    description: 'A cyber drill challenge to test your skills.',
+    id: 'trial-2',
+    name: 'Trial 2',
+    category: 'Network',
+    description: '<p>A trial challenge to get you started.</p>',
+    challengeId: 'trial',
+    flag: 'CSIRT{trial-2-network}',
+    points: 100,
+    hint: 'Copy teks ini ke flag: CSIRT{trial-2}',
+  }, {
+    id: 'trial-3',
+    name: 'Trial 3',
+    category: 'Forensic',
+    description: '<p>A trial challenge to get you started.</p>',
+    challengeId: 'trial',
+    flag: 'CSIRT{trial-3-forensic}',
+    points: 100,
+    hint: 'Copy teks ini ke flag: CSIRT{trial-3}',
   }
 ]

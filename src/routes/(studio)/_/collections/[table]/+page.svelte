@@ -1,17 +1,20 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import { api } from "$lib/remote";
+  import * as api from "$lib/remote/api.remote";
+  import Paging from "./paging.svelte";
 
-  const schema = await api.getSchema();
+  const schema = await api.schema();
 
   const table = $derived(page.params.table);
+
+  let recordsQuery = $state({
+    offset: 0,
+  });
   const records = $derived(
-    api.getMany([
+    api.get([
       //@ts-expect-error
       table,
-      {
-        limit: 5,
-      },
+      recordsQuery,
     ]),
   );
   const columns = $derived(Object.keys(records.current?.data.at(0) || {}));
@@ -21,20 +24,22 @@
 
 <div class="drawer lg:drawer-open">
   <input id="sidebar" type="checkbox" class="drawer-toggle" />
-  <div class="drawer-content flex flex-col">
+  <div class="drawer-content flex flex-col bg-base-100">
     <!-- Page content here -->
-    <label for="sidebar" class="btn drawer-button lg:hidden">
-      Open drawer
-    </label>
+    <div>
+      <label for="sidebar" class="btn drawer-button lg:hidden text-xl">
+        <iconify-icon icon="bx:menu-alt-left"></iconify-icon>
+      </label>
+    </div>
 
     <div class="p-5 flex flex-col gap-3">
       <div class="flex justify-between">
-        <h3 class="text-xl">
+        <h3 class="text-xl flex items-center gap-2">
           <iconify-icon icon="bx:data"></iconify-icon>
           {table}
         </h3>
-        <div>
-          {JSON.stringify(records.current?.meta)}
+        <div class="flex items-center gap-3">
+          <Paging bind:query={recordsQuery} meta={records.current} />
         </div>
       </div>
 
@@ -42,7 +47,7 @@
         <table class="table table-xs table-pin-rows table-pin-cols">
           <thead>
             <tr>
-              <th>
+              <th class="z-1">
                 <input
                   type="checkbox"
                   class="checkbox"
@@ -76,14 +81,25 @@
       </div>
     </div>
   </div>
+
   <div class="drawer-side">
     <label for="sidebar" aria-label="close sidebar" class="drawer-overlay"
     ></label>
-    <ul class="menu bg-base-200 min-h-full w-80 p-4">
-      <!-- Sidebar content here -->
-      {#each schema as tableName}
-        <li><a href={`/_/collections/${tableName}`}>{tableName}</a></li>
-      {/each}
-    </ul>
+    <div class="bg-base-200 min-h-full flex w-80">
+      <div class="shadow w-10">
+        <!-- <img src="/logo.svg" alt="favicon" /> -->
+        <iconify-icon icon="bx:data" class="text-4xl"></iconify-icon>
+      </div>
+
+      <div class="flex flex-col gap-2 py-5 grow">
+        <div class="px-5">Collections</div>
+        <ul class="menu p-3 w-full">
+          <!-- Sidebar content here -->
+          {#each schema as tableName}
+            <li><a href={`/_/collections/${tableName}`}>{tableName}</a></li>
+          {/each}
+        </ul>
+      </div>
+    </div>
   </div>
 </div>

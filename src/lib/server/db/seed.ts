@@ -1,6 +1,6 @@
 import { db } from ".";
 import { users } from "./data/users";
-import { challenges, challengesDetails } from "./data/challenges";
+import { challenges, events } from "./data/challenges";
 
 async function seed() {
   // Seed users
@@ -10,41 +10,17 @@ async function seed() {
   })
 
   // Seed challenges
-  console.log('Seeding challenges...');
-  await db.query.challenges.upsert({
-    data: challenges
+  console.log('Seeding events...');
+  await db.execute('TRUNCATE TABLE events RESTART IDENTITY CASCADE')
+  await db.query.events.upsert({
+    data: events
   })
 
   // Seed challenges details
-  console.log('Seeding challenges details...');
-  await db.query.challengesDetails.upsert({
-    data: [
-      {
-        id: 'trial-1',
-        name: 'Trial 1',
-        description: '<p>A trial challenge to get you started.</p>',
-        challengeId: 'trial',
-        flag: 'CSIRT{trial}',
-        points: 100,
-        hint: 'Copy teks ini ke flag: CSIRT{trial}',
-      }, {
-        id: 'trial-2',
-        name: 'Trial 2',
-        description: '<p>A trial challenge to get you started.</p>',
-        challengeId: 'trial',
-        flag: 'CSIRT{trial-2}',
-        points: 100,
-        hint: 'Copy teks ini ke flag: CSIRT{trial-2}',
-      }, {
-        id: 'trial-3',
-        name: 'Trial 3',
-        description: '<p>A trial challenge to get you started.</p>',
-        challengeId: 'trial',
-        flag: 'CSIRT{trial-3}',
-        points: 100,
-        hint: 'Copy teks ini ke flag: CSIRT{trial-3}',
-      }
-    ]
+  console.log('Seeding challenges...');
+  await db.execute('TRUNCATE TABLE challenges RESTART IDENTITY CASCADE')
+  await db.query.challenges.upsert({
+    data: challenges
   })
 }
 
